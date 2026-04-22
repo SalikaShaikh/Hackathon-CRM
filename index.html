@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant CRM Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div class="header-content">
+                <div>
+                    <h1>🍽️ Restaurant CRM Dashboard</h1>
+                    <p class="subtitle">Customer management system (demo data)</p>
+                </div>
+                <button class="refresh-btn" onclick="loadCustomerData()">🔄 Refresh Data</button>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalCustomers">—</div>
+                <div class="stat-label">Total Customers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeCustomers">—</div>
+                <div class="stat-label">Active Customers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalOrders">—</div>
+                <div class="stat-label">Total Orders</div>
+            </div>
+        </div>
+
+        <!-- Customer Table -->
+        <div class="customers-table">
+            <div class="table-header">
+                <h2>👥 Customer List</h2>
+            </div>
+            <div id="customersList">
+                <div class="loading">Loading customer data...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadCustomerData() {
+            const customersListDiv = document.getElementById('customersList');
+            customersListDiv.innerHTML = '<div class="loading">📡 Loading customer data...</div>';
+            
+            try {
+                const response = await fetch('api.php');
+                const data = await response.json();
+                
+                if (!data.success) {
+                    throw new Error(data.error || 'Unknown error');
+                }
+                
+                // Update statistics
+                document.getElementById('totalCustomers').textContent = data.summary.total_customers;
+                document.getElementById('activeCustomers').textContent = data.summary.active_customers;
+                document.getElementById('totalOrders').textContent = data.summary.total_orders;
+                
+                // Render customer table
+                renderCustomersTable(data.customers);
+                
+            } catch (error) {
+                customersListDiv.innerHTML = `<div class="error">❌ Error: ${error.message}<br><br>Make sure api.php is accessible.</div>`;
+                console.error('Fetch error:', error);
+            }
+        }
+        
+        function renderCustomersTable(customers) {
+            const customersListDiv = document.getElementById('customersList');
+            
+            if (!customers || customers.length === 0) {
+                customersListDiv.innerHTML = '<div class="loading">No customers found.</div>';
+                return;
+            }
+            
+            let html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer Name</th>
+                            <th>Email</th>
+                            <th>Orders</th>
+                            <th>Total Spent</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            customers.forEach(customer => {
+                const isActive = customer.order_count > 0;
+                const statusClass = isActive ? 'status-active' : 'status-inactive';
+                const statusText = isActive ? 'Active' : 'Inactive';
+                const fullName = `${customer.first_name} ${customer.last_name}`;
+                
+                html += `
+                    <tr>
+                        <td>#${customer.id}</td>
+                        <td><strong>${escapeHtml(fullName)}</strong></td>
+                        <td>${escapeHtml(customer.email)}</td>
+                        <td>${customer.order_count}</td>
+                        <td>$${customer.total_spent.toFixed(2)}</td>
+                        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                    </tbody>
+                </table>
+            `;
+            
+            customersListDiv.innerHTML = html;
+        }
+        
+        // Simple XSS protection
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Load data when page loads
+        loadCustomerData();
+        
+        // Optional: Auto-refresh every 30 seconds
+        setInterval(loadCustomerData, 30000);
+    </script>
+</body>
+</html>

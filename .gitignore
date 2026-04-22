@@ -1,0 +1,18 @@
+# Sensitive credentials – never commit!
+.env
+woo_functions.php   # Actually we commit this but with placeholders – if you put real credentials, keep it out
+# Better to keep woo_functions.php with placeholders; otherwise add it here.
+
+# Notes file – local data, not needed in repo
+crm_notes.json
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE folders
+.vscode/
+.idea/
+
+# PHP server logs
+*.log
