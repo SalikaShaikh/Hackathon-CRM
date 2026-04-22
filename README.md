@@ -1,19 +1,22 @@
-# 🍕 Restaurant CRM – WooCommerce Integration
+# 🍽️ Restaurant CRM Dashboard
 
-A **very basic** Customer Relationship Management system built for a restaurant that uses WooCommerce.  
-Displays customers, their recent orders, and allows staff to add communication notes (calls, emails, preferences).
+A lightweight Customer Relationship Management (CRM) dashboard built for a hackathon.  
+Displays customer information, order statistics, and a clean UI – ready to be connected to a live WooCommerce store.
 
-## Features
-- Fetches customers & orders live from WooCommerce REST API
-- Shows each customer's last 5 orders
-- Add text notes per customer (stored in a JSON file)
-- Simple, responsive UI
+## ✨ Features
 
-## Tech Stack
-- PHP (cURL for API calls)
-- HTML / CSS (grid layout)
-- JavaScript (form validation)
-- JSON file storage (no database needed)
+- 📊 **Summary Cards** – Total customers, active customers, total orders  
+- 👥 **Customer Table** – List of customers with name, email, order count, total spent, and status (Active/Inactive)  
+- 🔄 **Refresh Button** – Manually reload data from the backend  
+- 📱 **Responsive Design** – Works on desktop, tablet, and mobile  
+- 🧪 **Dummy Data** – No external API or WooCommerce setup required (runs locally)
+
+## 🛠️ Tech Stack
+
+- **Frontend:** HTML5, CSS3, JavaScript (ES6)  
+- **Backend:** PHP (returns dummy JSON data)  
+- **Server:** Any local PHP server (XAMPP / WAMP / MAMP)
+
 
 ## Setup
 
